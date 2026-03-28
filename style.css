@@ -1,0 +1,308 @@
+/* ── Global Reset ── */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ── Base Layout ── */
+html, body {
+    width: 100%;
+    height: 100%;
+}
+
+/* ── Main Wrapper ── */
+#main {
+    width: 100%;
+    height: 100vh;
+    font-family: "gilroy";
+}
+
+/* ── Background Layer (sits behind #top) ── */
+#back {
+    width: 100%;
+    height: 100%;
+}
+
+#back img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ── Foreground Layer (overlaps #back via absolute positioning) ── */
+#top {
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+}
+
+/* ── Centered Content Container ── */
+#workingarea {
+    position: relative;
+    margin: 0 auto;
+    width: 80%;
+    height: 100vh;
+    max-width: 1920px;
+}
+
+/* ── Navigation Bar ── */
+#nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 40px 0;
+}
+
+#nav img {
+    height: 60px;
+}
+
+/* ── Nav Left & Right Link Groups ── */
+#nleft,
+#nright {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+}
+
+#nav a {
+    pointer-events: all;
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: "gilroy";
+}
+
+/* ── Hero Section (vertically centered) ── */
+#hero {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ── Hero Left ── */
+#heroleft {
+    min-width: 50%;
+}
+
+/* ── Animated Text Row (clip container) ── */
+#heroleft .elem {
+    position: relative;
+    overflow: hidden;
+    height: 6vw;
+}
+
+#heroleft .elem h1:nth-child(1) {
+    top: 0;
+}
+
+#heroleft .elem h1 {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    font-family: 'kajiro';
+    color: #fff;
+    font-weight: 100;
+    font-size: 7vw;
+}
+
+#heroleft button {
+    pointer-events: all;
+    padding: .8vw 2vw;
+    font-size: 3vw;
+    font-family: 'kajiro';
+    margin-top: 2vw;
+}
+
+/* ── Hero Right ── */
+#heroright {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    width: 30%;
+    color: #fff;
+}
+
+#heroright p {
+    text-align: right;
+    font-size: 11px;
+    font-weight: 300;
+}
+
+/* ── Hero Right Image Box ── */
+#heroright #image {
+    width: 100%;
+    margin-top: 20px;
+    margin-bottom: 80px;
+    height: 170px;
+    background-image: url(https://media.istockphoto.com/id/1490350143/photo/studio-portrait-of-girl-with-eyeglasses-on-color-background.webp?a=1&b=1&s=612x612&w=0&k=20&c=DDiHfKgh_q3zhPfmlwOu2k4S57xjd_uRGG_BIuFitWk=);
+    background-position: center;
+    background-size: cover;
+}
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+
+/* ── Tablet (max 1024px) ── */
+@media (max-width: 1024px) {
+    #workingarea {
+        width: 90%;
+    }
+
+    #nav img {
+        height: 45px;
+    }
+
+    #nleft,
+    #nright {
+        gap: 24px;
+    }
+
+    #nav a {
+        font-size: 13px;
+    }
+
+    #hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4vw;
+        top: 45%;
+    }
+
+    #heroleft {
+        min-width: 100%;
+    }
+
+    #heroleft .elem {
+        height: 9vw;
+    }
+
+    #heroleft .elem h1 {
+        font-size: 10vw;
+    }
+
+    #heroleft button {
+        font-size: 4vw;
+        padding: 1.2vw 3vw;
+        margin-top: 3vw;
+    }
+
+    #heroright {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    #heroright p {
+        text-align: left;
+        width: 45%;
+    }
+
+    #heroright #image {
+        width: 100%;
+        height: 120px;
+        margin-top: 10px;
+        margin-bottom: 20px;
+    }
+}
+
+/* ── Mobile (max 768px) ── */
+@media (max-width: 768px) {
+    #workingarea {
+        width: 92%;
+    }
+
+    #nav {
+        padding: 24px 0;
+    }
+
+    #nav img {
+        height: 34px;
+    }
+
+    #nleft,
+    #nright {
+        gap: 16px;
+    }
+
+    #nav a {
+        font-size: 11px;
+    }
+
+    #hero {
+        top: 42%;
+        gap: 6vw;
+    }
+
+    #heroleft .elem {
+        height: 13vw;
+    }
+
+    #heroleft .elem h1 {
+        font-size: 14vw;
+    }
+
+    #heroleft button {
+        font-size: 6vw;
+        padding: 2vw 5vw;
+        margin-top: 4vw;
+    }
+
+    #heroright {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #heroright p {
+        width: 100%;
+        font-size: 10px;
+    }
+
+    #heroright #image {
+        height: 180px;
+        margin-bottom: 16px;
+    }
+}
+
+/* ── Small Mobile (max 480px) ── */
+@media (max-width: 480px) {
+    #nleft {
+        gap: 10px;
+    }
+
+    #nright {
+        display: none; /* hide right nav links on very small screens */
+    }
+
+    #nav img {
+        height: 28px;
+    }
+
+    #heroleft .elem {
+        height: 16vw;
+    }
+
+    #heroleft .elem h1 {
+        font-size: 17vw;
+    }
+
+    #heroleft button {
+        font-size: 7vw;
+        padding: 2.5vw 6vw;
+    }
+}
